@@ -10,7 +10,7 @@ const Map = Mapir.setToken({
 		return {
 			url: url,
 			headers: { 
-				'x-api-key': 'Your_Access_Token', //Mapir access token
+				'x-api-key': 'Your_API_KEY', //Mapir api key
 				'Mapir-SDK': 'reactjs'
 			}
 		}
