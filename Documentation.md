@@ -1,4 +1,4 @@
-Welcome to the mapir-react-component wiki!
+
 ### How to use
 
 ```jsx
