@@ -254,7 +254,6 @@ import Mapir from "mapir-react-component";
 * **before**: `string` Pass the id of a layer, it will display the current layer before the layer defined by the id. [mapbox api](https://www.mapbox.com/mapbox-gl-js/api/#Map#addLayer)
 
 [![Edit add-polyline](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/add-polyline-ovzww?fontsize=14&hidenavigation=1&theme=dark)
-
 [![Edit draw-route](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/draw-route-9b6up?fontsize=14&hidenavigation=1&theme=dark)
 ---
 
@@ -341,6 +340,7 @@ import Mapir from "mapir-react-component";
   * `bottom-left`
 * **tabIndex** : `number` define the tab index value of the top container tag
 
+[![Edit zoom-control](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/zoom-control-b430l?fontsize=14&hidenavigation=1&theme=dark)
 ---
 
 # ScaleControl
@@ -371,6 +371,7 @@ import { ScaleControl } from "react-mapbox-gl";
   * `bottom-left`
 * **tabIndex** : `number` define the tab index value of the top container tag
 
+[![Edit scale-control](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/scale-control-6dcf6?fontsize=14&hidenavigation=1&theme=dark)
 ---
 
 # RotationControl
@@ -398,6 +399,7 @@ import Mapir from "mapir-react-component";
   * `bottom-left`
 * **tabIndex** : `number` define the tab index value of the top container tag
 
+[![Edit rotation-control](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/rotation-control-4rukg?fontsize=14&hidenavigation=1&theme=dark)
 ---
 
 # Popup
@@ -443,6 +445,7 @@ import Mapir from "mapir-react-component";
 * **className**: `string` Apply the className to the container of the popup
 * **tabIndex** : `number` define the tab index value of the top container tag
 
+[![Edit popup](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/popup-mruyj?fontsize=14&hidenavigation=1&theme=dark)
 ---
 
 # Marker
@@ -475,6 +478,7 @@ import Mapir from "mapir-react-component";
 * **className**: `string` Apply the className to the container of the Marker
 * **tabIndex** : `number` define the tab index value of the top container tag
 
+[![Edit add-marker](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/add-marker-m5eow?fontsize=14&hidenavigation=1&theme=dark)
 ---
 
 # Cluster
