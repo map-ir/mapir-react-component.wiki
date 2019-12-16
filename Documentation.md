@@ -131,7 +131,7 @@ const events = {
   onRotateEnd: 'rotateend'
 };
 ```
-https://codesandbox.io/embed/mapp-g517m?fontsize=14&hidenavigation=1&theme=dark
+[![Edit mapp](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/mapp-g517m?fontsize=14&hidenavigation=1&theme=dark)
 ---
 
 # Layer
