@@ -211,6 +211,7 @@ import Mapir from "mapir-react-component";
 * **onSourceAdded** : `function` Executed once the source is added to the map, the source is passed as a first argument.
 * **onSourceLoaded** : `function` Executed once the source data has been loaded for the first time (after [mapbox-gl map.event:load](https://www.mapbox.com/mapbox-gl-js/api/#map.event:load)), the source is passed as a first argument.
 
+
 ---
 
 # GeoJSONLayer
@@ -252,6 +253,9 @@ import Mapir from "mapir-react-component";
 * **layerOptions**: `object` Passed down to the layer object when setting it out.
 * **before**: `string` Pass the id of a layer, it will display the current layer before the layer defined by the id. [mapbox api](https://www.mapbox.com/mapbox-gl-js/api/#Map#addLayer)
 
+[![Edit add-polyline](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/add-polyline-ovzww?fontsize=14&hidenavigation=1&theme=dark)
+
+[![Edit draw-route](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/draw-route-9b6up?fontsize=14&hidenavigation=1&theme=dark)
 ---
 
 # Feature
