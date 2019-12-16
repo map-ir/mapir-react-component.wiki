@@ -23,6 +23,7 @@ const Map = Mapir.setToken({
 ```
 
 ### Factory parameters
+this parameters should be initialize in setToke method. 
 
 * **apiUrl**: `string` Define a custom URL to fetch the vector tiles.
 * **minZoom** _(Default: `0`)_: `number` Minimum zoom level. Must be between 0 and 20.
@@ -130,7 +131,7 @@ const events = {
   onRotateEnd: 'rotateend'
 };
 ```
-
+https://codesandbox.io/embed/mapp-g517m?fontsize=14&hidenavigation=1&theme=dark
 ---
 
 # Layer
