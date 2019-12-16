@@ -184,7 +184,8 @@ import Mapir from "mapir-react-component";
 * **onMouseDown** `function` Mouse down handler. [mapbox map mouse event](https://www.mapbox.com/mapbox-gl-js/api/#mapmouseevent)
 * **onMouseUp** `function` Mouse up handler. [mapbox map mouse event](https://www.mapbox.com/mapbox-gl-js/api/#mapmouseevent)
 * **onClick** `function` Mouse click handler. [mapbox map mouse event](https://www.mapbox.com/mapbox-gl-js/api/#mapmouseevent)
-
+  
+[![Edit add-layer](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/add-layer-2r6ib?fontsize=14&hidenavigation=1&theme=dark)
 ---
 
 # Source
