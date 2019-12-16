@@ -21,6 +21,7 @@ const Map = Mapir.setToken({
 
 <Mapir Map={Map}/>
 ```
+[![Edit mapp](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/mapp-g517m?fontsize=14&hidenavigation=1&theme=dark)
 
 ### Factory parameters
 this parameters should be initialize in setToke method. 
@@ -51,6 +52,7 @@ this parameters should be initialize in setToke method.
 * **failIfMajorPerformanceCaveat** _(Default: `false`)_: `boolean` If `true` , map creation will fail if the performance of Mapbox GL JS would be dramatically worse than expected (i.e. a software renderer would be used).
 * **bearingSnap** _(Default: `7`)_: `number` The threshold, measured in degrees, that determines when the map's bearing (rotation) will snap to north. For example, with a bearingSnap of 7, if the user rotates the map within 7 degrees of north, the map will automatically snap to exact north.
 
+[![Edit add-factory-parameters](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/add-factory-parameters-xudtq?fontsize=14&hidenavigation=1&theme=dark)
 
 ### Component Properties
 * **userLocation** locate the location of user, this props is active when is written as props.
@@ -131,7 +133,7 @@ const events = {
   onRotateEnd: 'rotateend'
 };
 ```
-[![Edit mapp](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/mapp-g517m?fontsize=14&hidenavigation=1&theme=dark)
+
 ---
 
 # Layer
@@ -546,4 +548,6 @@ import Mapir from "mapir-react-component";
 
 <Mapir.DrawControl />
 ```
+[![Edit draw-control](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/draw-control-78m3r?fontsize=14&hidenavigation=1&theme=dark)
+
 [Documentation](https://github.com/amaurymartiny/react-mapbox-gl-draw) 
