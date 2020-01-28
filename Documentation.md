@@ -465,8 +465,8 @@ import Mapir from "mapir-react-component";
 
 <Mapir.Marker
   coordinates={[-0.2416815, 51.5285582]}
-  anchor="bottom">
-  <img src={markerUrl}/>
+  anchor="bottom"
+  Image={markerUrl}>
 </Mapir.Marker>
 ```
 
