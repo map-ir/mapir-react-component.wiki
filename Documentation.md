@@ -201,7 +201,7 @@ import Mapir from "mapir-react-component";
 
 ...
 
-<Mapir.Source id="source_id" accessToken={'Your_Access_Token'} />
+<Mapir.Source id="source_id" apiKey={'Your_API_Key'} />
 <Mapir.Layer type="raster" id="layer_id" sourceId="source_id" />
 ```
 
