@@ -19,7 +19,7 @@ const Map = Mapir.setToken({
 });
 ...
 
-<Mapir Map={Map}/>
+<Mapir Map={Map} apiKey={'Your_API_Key'}/>
 ```
 [![Edit mapp](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/mapp-g517m?fontsize=14&hidenavigation=1&theme=dark)
 
