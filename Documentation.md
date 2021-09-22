@@ -3,6 +3,7 @@
 
 ```jsx
 import Mapir from "mapir-react-component";
+import 'mapir-react-component/dist/index.css';
 
 ...
 const Map = Mapir.setToken({
@@ -24,7 +25,7 @@ const Map = Mapir.setToken({
 [![Edit mapp](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/mapp-g517m?fontsize=14&hidenavigation=1&theme=dark)
 
 ### Factory parameters
-this parameters should be initialize in setToke method. 
+these parameters should be initialized in the setToken method. 
 
 * **apiUrl**: `string` Define a custom URL to fetch the vector tiles.
 * **minZoom** _(Default: `0`)_: `number` Minimum zoom level. Must be between 0 and 20.
@@ -44,13 +45,13 @@ this parameters should be initialize in setToke method.
 * **dragRotate** _(Default: `true`)_: `boolean` Set to `false` to disable drag rotation, see [mapbox DragRotateHandler](https://www.mapbox.com/mapbox-gl-js/api/#DragRotateHandler)
 * **pitchWithRotate** _(Default: `true`)_: `boolean` Set to `false` to disable pitch with rotation, see [mapbox PitchWithRotate](https://docs.mapbox.com/mapbox-gl-js/api/#map)
 * **trackResize** _(Default: `true`)_: `boolean` If `true`, the map will automatically resize when the browser window resizes.
-* **touchZoomRotate** _(Default: `true`)_: `boolean` If `true`, the "pinch to rotate and zoom" interaction is enabled. An Object value is passed as options to TouchZoomRotateHandler#enable .
+* **touchZoomRotate** _(Default: `true`)_: `boolean` If `true`, the "pinch to rotate and zoom" interaction is enabled. An Object value is passed as an option to TouchZoomRotateHandler#enable.
 * **doubleClickZoom** _(Default: `true`)_: `boolean` If `true`, the "double click to zoom" interaction is enabled (see DoubleClickZoomHandler).
 * **keyboard** _(Default: `true`)_: `boolean` If `true` , keyboard shortcuts are enabled (see KeyboardHandler).
 * **dragPan** _(Default: `true`)_: `boolean` If `true` , the "drag to pan" interaction is enabled (see DragPanHandler).
 * **refreshExpiredTiles** _(Default: `true`)_: `boolean` If `false` , the map won't attempt to re-request tiles once they expire per their HTTP cacheControl / expires headers.
-* **failIfMajorPerformanceCaveat** _(Default: `false`)_: `boolean` If `true` , map creation will fail if the performance of Mapbox GL JS would be dramatically worse than expected (i.e. a software renderer would be used).
-* **bearingSnap** _(Default: `7`)_: `number` The threshold, measured in degrees, that determines when the map's bearing (rotation) will snap to north. For example, with a bearingSnap of 7, if the user rotates the map within 7 degrees of north, the map will automatically snap to exact north.
+* **failIfMajorPerformanceCaveat** _(Default: `false`)_: `boolean` If `true`, map creation will fail if the performance of Mapbox GL JS would be dramatically worse than expected (i.e. a software renderer would be used).
+* **bearingSnap** _(Default: `7`)_: `number` The threshold, measured in degrees, that determines when the map's bearing (rotation) will snap to the north. For example, with a bearingSnap of 7, if the user rotates the map within 7 degrees of the north, the map will automatically snap to the exact north.
 
 [![Edit add-factory-parameters](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/add-factory-parameters-xudtq?fontsize=14&hidenavigation=1&theme=dark)
 
@@ -138,7 +139,7 @@ const events = {
 
 # Layer
 
-Creates a new Mapbox layer and creates all the sources depending on the child `Feature` components. Layer also creates a source if no sourceId is passed.
+Creates a new Mapbox layer and creates all the sources depending on the child `Feature` components. The layer also creates a source if no sourceId is passed.
 
 If you change the value of the paint or the layout property of the layer, it will automatically update this property using `setPaintProperty` or `setLayoutProperty` respectively.
 
@@ -160,7 +161,7 @@ import Mapir from "mapir-react-component";
 ### Properties
 
 * **id** : `string` The id of the layer or generate an incremented number as id
-* **type** _(Default: `symbol`)_ : `string` The type of the features childrens elements, possible values :
+* **type** _(Default: `symbol`)_ : `string` The type of the features children elements, possible values :
   * `symbol`, Include a Mapbox `symbol` (`Point` GeoJson)
   * `line`, Include a Mapbox `line` (`LineString` GeoJson)
   * `fill`, Include a Mapbox `polygon` (`Fill` GeoJson)
@@ -200,8 +201,16 @@ Add a source to the map (for layers to use, for example).
 import Mapir from "mapir-react-component";
 
 ...
+const RASTER_SOURCE_OPTIONS = {
+  "type": "raster",
+  "tiles": [
+    "https://someurl.com/512/{z}/{x}/{y}",
+  ],
+  "tileSize": 512
+};
+...
 
-<Mapir.Source id="source_id" apiKey={'Your_API_Key'} />
+<Mapir.Source id="source_id" tileJsonSource={RASTER_SOURCE_OPTIONS} />
 <Mapir.Layer type="raster" id="layer_id" sourceId="source_id" />
 ```
 
@@ -210,6 +219,30 @@ import Mapir from "mapir-react-component";
 * **id** _(required)_: `string`
 * **geoJsonSource** : `object` GeoJson source, see [mapbox-gl GeoJson](https://www.mapbox.com/mapbox-gl-js/style-spec/#sources-geojson) for options
 * **tileJsonSource** : `object` TileJson source, see [mapbox-gl TileJson](https://www.mapbox.com/mapbox-gl-js/style-spec/#sources) for options
+* **onSourceAdded** : `function` Executed once the source is added to the map, the source is passed as a first argument.
+* **onSourceLoaded** : `function` Executed once the source data has been loaded for the first time (after [mapbox-gl map.event:load](https://www.mapbox.com/mapbox-gl-js/api/#map.event:load)), the source is passed as a first argument.
+
+
+---
+
+# Mapir Raster
+
+Add a Mapir raster to the map (instead of vector layers).
+
+### How to use
+
+```jsx
+import Mapir from "mapir-react-component";
+
+...
+
+<Mapir.Raster id="source_id" apiKey={'Your_API_Key'} />
+<Mapir.Layer type="raster" id="layer_id" sourceId="source_id" />
+```
+
+### Properties
+
+* **id** _(required)_: `string`
 * **onSourceAdded** : `function` Executed once the source is added to the map, the source is passed as a first argument.
 * **onSourceLoaded** : `function` Executed once the source data has been loaded for the first time (after [mapbox-gl map.event:load](https://www.mapbox.com/mapbox-gl-js/api/#map.event:load)), the source is passed as a first argument.
 
@@ -242,7 +275,7 @@ import Mapir from "mapir-react-component";
 
 ### Properties
 
-* **data** _(required)_: `string | object` The url to the geojson file or the geojson file itself.
+* **data** _(required)_: `string | object` The URL to the geojson file or the geojson file itself.
 * **lineLayout** | **symbolLayout** | **circleLayout** | **fillLayout** | **fillExtrusionLayout**: `Object` Layer layout information. [mapbox layout api](https://www.mapbox.com/mapbox-gl-style-spec/#layer-layout)
 * **linePaint** | **symbolPaint** | **circlePaint** | **fillPaint** | **fillExtrusionPaint**: `Object` Paint information. [mapbox paint api](https://www.mapbox.com/mapbox-gl-style-spec/#layer-paint)
 * **lineOnMouseDown** | **symbolOnMouseDown** | **circleOnMouseDown** | **fillOnMouseDown** | **fillExtrusionOnMouseDown**: `function` Mouse down handler. [mapbox map mouse event](https://www.mapbox.com/mapbox-gl-js/api/#mapmouseevent)
@@ -292,7 +325,7 @@ import Mapir from "mapir-react-component";
 
 # Image
 
-Adds to the map a image that can be used as [`icon-image`](https://www.mapbox.com/mapbox-gl-js/style-spec#layout-symbol-icon-image)
+Adds to the map an image that can be used as [`icon-image`](https://www.mapbox.com/mapbox-gl-js/style-spec#layout-symbol-icon-image)
 ### How to use
 
  Load local image. [see docs](https://www.mapbox.com/mapbox-gl-js/api#map#addimage)
@@ -378,7 +411,7 @@ import { ScaleControl } from "react-mapbox-gl";
 
 # RotationControl
 
-Displays the current map rotation, also resets the rotation to it's origin value on click.
+Displays the current map rotation, also resets the rotation to its original value on click.
 
 ### How to use
 
@@ -521,7 +554,7 @@ clusterMarker = (coordinates) => (
 
 * **ClusterMarkerFactory** _(required)_: `(coordinates: number[], pointCount: number, getLeaves: (limit?: number, offset?: number) => Array<React.ReactElement<any>>) => Marker` A function called for every cluster, the function must return a Marker component
 
-  * `getLeaves()` return `Cluster` children of a cluster, with pagination support: limit is the number of points to return (set to Infinity for all points, default to 10), and offset is the amount of points to skip (for pagination).
+  * `getLeaves()` return `Cluster` children of a cluster, with pagination support: the limit is the number of points to return (set to Infinity for all points, default to 10), and offset is the number of points to skip (for pagination).
 
 * **radius**: _Default: 60_:`number` Cluster radius, in pixels.
 * **minZoom**: _Default: 0_:`number` Minimum zoom level at which clusters are generated.
@@ -529,7 +562,7 @@ clusterMarker = (coordinates) => (
 * **extent**: _Default: 512_:`number` (Tiles) Tile extent. Radius is calculated relative to this value.
 * **nodeSize**: _Default: 64_:`number` Size of the KD-tree leaf node. Affects performance.
 * **log**: _Default: false_:`boolean` Whether timing info should be logged.
-* **zoomOnClick**: _Default: false_:`boolean` Zoom to bounds of cluster on click.
+* **zoomOnClick**: _Default: false_:`boolean` Zoom to bounds of the cluster on click.
 * **zoomOnClickPadding**: _Default: 20_:`number` The amount of padding in pixels to add to the cluster bounds for the zoom.
 * **style**: `object` Apply style to the marker container
 * **className**: `string` Apply the className to the container of the Marker
